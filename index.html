@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gianpaolo Zammarchi — Ricercatore in Statistica</title>
+<meta name="description" content="Gianpaolo Zammarchi, Ricercatore tenure track presso il Dipartimento di Scienze Economiche e Aziendali, Università degli Studi di Cagliari. Data Science, Statistical Learning, Machine Learning, Time Series, Textual Analysis.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbfaf7; --surface:#ffffff; --ink:#1d2433; --muted:#5b6475; --line:#e4e1d8;
+    --accent:#1f4e79; --accent-soft:#e8eef5; --gold:#b0832a;
+    --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
+    --sans:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --w:880px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#12161d; --surface:#181d26; --ink:#e7e9ee; --muted:#a3abba; --line:#2a313d;
+           --accent:#8fb6e0; --accent-soft:#1e2a3a; --gold:#d6ad5c; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:72px}
+  body{margin:0; background:var(--bg); color:var(--ink); font:16px/1.65 var(--sans); -webkit-font-smoothing:antialiased}
+  a{color:var(--accent); text-decoration:none; border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:currentColor}
+
+  /* nav */
+  nav{position:sticky; top:0; z-index:10; background:color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter:blur(8px); border-bottom:1px solid var(--line)}
+  nav .in{max-width:var(--w); margin:0 auto; padding:.7rem 1.25rem; display:flex; gap:1.25rem; align-items:center; overflow-x:auto; white-space:nowrap}
+  nav .brand{font-family:var(--serif); font-weight:700; color:var(--ink); margin-right:auto}
+  nav a{font-size:.88rem; color:var(--muted)}
+  nav a:hover{color:var(--accent)}
+
+  main{max-width:var(--w); margin:0 auto; padding:0 1.25rem 4rem}
+
+  /* hero */
+  header.hero{padding:4.5rem 0 3rem; border-bottom:1px solid var(--line)}
+  .hero .kicker{font-size:.8rem; letter-spacing:.14em; text-transform:uppercase; color:var(--gold); font-weight:600}
+  .hero h1{font-family:var(--serif); font-size:clamp(2.2rem,5vw,3.3rem); line-height:1.1; margin:.5rem 0 .75rem; font-weight:700}
+  .hero .role{font-size:1.1rem; color:var(--muted); margin:0 0 1.5rem; max-width:40rem}
+  .tags{display:flex; flex-wrap:wrap; gap:.45rem; padding:0; margin:0; list-style:none}
+  .tags li{font-size:.82rem; padding:.28rem .7rem; border-radius:999px; background:var(--accent-soft); color:var(--accent); font-weight:500}
+
+  section{padding:3rem 0 0}
+  h2{font-family:var(--serif); font-size:1.65rem; margin:0 0 1.25rem; font-weight:700; display:flex; align-items:baseline; gap:.75rem}
+  h2::after{content:""; flex:1; height:1px; background:var(--line); transform:translateY(-.3rem)}
+  h3{font-family:var(--serif); font-size:1.15rem; margin:2rem 0 .75rem; font-weight:600}
+
+  /* timeline entries */
+  .entry{display:grid; grid-template-columns:10.5rem 1fr; gap:1.25rem; padding:.9rem 0; border-top:1px solid var(--line)}
+  .entry:first-of-type{border-top:0}
+  .entry .when{color:var(--muted); font-size:.88rem; padding-top:.15rem}
+  .entry .what strong{display:block; font-weight:600}
+  .entry .what .where{color:var(--muted); font-size:.93rem}
+  .entry .what p{margin:.35rem 0 0; font-size:.93rem}
+  @media (max-width:640px){ .entry{grid-template-columns:1fr; gap:.15rem} }
+
+  /* publications */
+  ol.pubs{list-style:none; padding:0; margin:0; counter-reset:p}
+  ol.pubs li{position:relative; padding:.85rem 0 .85rem 2.4rem; border-top:1px solid var(--line); counter-increment:p}
+  ol.pubs li:first-child{border-top:0}
+  ol.pubs li::before{content:counter(p); position:absolute; left:0; top:.9rem; width:1.7rem; text-align:right; color:var(--muted); font-size:.85rem; font-variant-numeric:tabular-nums}
+  .pub-title{font-family:var(--serif); font-size:1.06rem; font-weight:600; display:block; line-height:1.4}
+  .pub-meta{font-size:.9rem; color:var(--muted)}
+  .pub-meta b{color:var(--ink); font-weight:600}
+  .pub-meta i{color:var(--ink)}
+  .doi{font-size:.8rem; display:inline-block; margin-top:.25rem; padding:.05rem .5rem; border:1px solid var(--line); border-radius:4px}
+  .featured li{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:1rem 1.1rem 1rem 3rem; margin-bottom:.75rem}
+  .featured li::before{top:1.05rem; left:.5rem; color:var(--gold); font-weight:600}
+
+  /* collapsible */
+  details{border:1px solid var(--line); border-radius:10px; background:var(--surface); margin:.75rem 0}
+  summary{cursor:pointer; list-style:none; padding:.9rem 1.1rem; font-weight:600; display:flex; align-items:center; gap:.6rem}
+  summary::-webkit-details-marker{display:none}
+  summary::before{content:"›"; display:inline-block; font-size:1.3rem; line-height:1; color:var(--accent); transition:transform .2s}
+  details[open] > summary::before{transform:rotate(90deg)}
+  summary .count{margin-left:auto; font-weight:500; font-size:.8rem; color:var(--muted); background:var(--accent-soft); padding:.1rem .55rem; border-radius:999px}
+  details .body{padding:0 1.1rem .6rem}
+  details details{margin:.5rem 0; background:var(--bg)}
+  .lead{color:var(--muted); margin:-.5rem 0 1.25rem}
+
+  /* simple lists */
+  ul.clean{list-style:none; padding:0; margin:0}
+  ul.clean li{padding:.55rem 0; border-top:1px solid var(--line); font-size:.95rem}
+  ul.clean li:first-child{border-top:0}
+  ul.clean .sub{color:var(--muted); font-size:.88rem; display:block}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:2rem}
+  @media (max-width:640px){ .grid2{grid-template-columns:1fr; gap:0} }
+
+  footer{max-width:var(--w); margin:0 auto; padding:2rem 1.25rem 3rem; color:var(--muted); font-size:.85rem; border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <span class="brand">G. Zammarchi</span>
+  <a href="#posizioni">Posizioni</a>
+  <a href="#formazione">Formazione</a>
+  <a href="#pubblicazioni">Pubblicazioni</a>
+  <a href="#convegni">Convegni</a>
+  <a href="#progetti">Progetti</a>
+  <a href="#didattica">Didattica</a>
+  <a href="#altro">Altro</a>
+</div></nav>
+
+<main>
+
+<header class="hero">
+  <div class="kicker">Statistica · Data Science</div>
+  <h1>Gianpaolo Zammarchi</h1>
+  <p class="role">Ricercatore tenure track (RTT) presso il Dipartimento di Scienze Economiche e Aziendali, Università degli Studi di Cagliari.</p>
+  <ul class="tags">
+    <li>Data Science</li><li>Statistical Learning</li><li>Machine Learning</li><li>Markov Chain</li>
+    <li>Topic Modeling</li><li>Eye Tracking</li><li>Big Data</li><li>Textual Analysis</li>
+    <li>Time Series</li><li>Classification</li>
+  </ul>
+  <!-- Contatti: togli il commento e inserisci i tuoi link
+  <p style="margin-top:1.5rem">
+    <a href="mailto:nome@unica.it">Email</a> ·
+    <a href="https://scholar.google.com/citations?user=XXXX">Google Scholar</a> ·
+    <a href="https://orcid.org/0000-0000-0000-0000">ORCID</a>
+  </p>
+  -->
+</header>
+
+<!-- ============ POSIZIONI ============ -->
+<section id="posizioni">
+  <h2>Posizioni accademiche</h2>
+  <div class="entry"><div class="when">Ott 2025 – oggi</div><div class="what">
+    <strong>Ricercatore tenure track (RTT)</strong>
+    <span class="where">Dip. di Scienze Economiche e Aziendali, Università degli Studi di Cagliari</span></div></div>
+  <div class="entry"><div class="when">Mar 2023 – Set 2025</div><div class="what">
+    <strong>Ricercatore a tempo determinato (tipo A)</strong>
+    <span class="where">Dip. di Scienze Economiche e Aziendali, Università degli Studi di Cagliari</span></div></div>
+  <div class="entry"><div class="when">Giu 2022 – Feb 2023</div><div class="what">
+    <strong>Borsista di ricerca</strong>
+    <span class="where">Dip. di Scienze Economiche e Aziendali, Università degli Studi di Cagliari</span>
+    <p>Analisi dei dati e sviluppo di modelli formativi avanzati basati sulla simulazione per il trasporto marittimo e l’autotrasporto, progetto “TECHLOG – Technological Transfer for Logistics Innovation in Mediterranean area”. Resp. scientifico: Prof. Gianfranco Fancello.</p></div></div>
+  <div class="entry"><div class="when">Nov 2016 – Mag 2018</div><div class="what">
+    <strong>Borsista di ricerca</strong>
+    <span class="where">Dip. di Scienze Economiche e Aziendali, Università degli Studi di Cagliari e CORECOM Sardegna</span>
+    <p>Elaborazioni statistiche e report sul sistema dell’informazione (stampa, radio-TV, digitale) in Sardegna, progetto “L’informazione nel settore radiotelevisivo e del web in Sardegna”. Resp. scientifico: Prof. Francesco Mola.</p></div></div>
+
+  <h3>Visiting</h3>
+  <div class="entry"><div class="when">Ott – Nov 2024</div><div class="what">
+    <strong>The Institute of Statistical Mathematics, Tokyo (Giappone)</strong>
+    <span class="where">Dept. of Interdisciplinary Statistical Mathematics — su invito del Prof. Yoshinori Kawasaki, metodologie di analisi di serie temporali</span></div></div>
+  <div class="entry"><div class="when">Nov – Dic 2023</div><div class="what">
+    <strong>The Institute of Statistical Mathematics, Tokyo (Giappone)</strong>
+    <span class="where">Dept. of Statistical Modeling — su invito del Prof. Yoshinori Kawasaki, metodologie di analisi di serie temporali</span></div></div>
+  <div class="entry"><div class="when">Dic 2020 – Mag 2021</div><div class="what">
+    <strong>Charles University, Praga (Rep. Ceca)</strong>
+    <span class="where">Visiting fellow (long-distance internship), Dept. of Probability and Mathematical Statistics — su invito del Prof. Jaromír Antoch, metodologie di sentiment analysis</span></div></div>
+</section>
+
+<!-- ============ FORMAZIONE ============ -->
+<section id="formazione">
+  <h2>Formazione</h2>
+  <div class="entry"><div class="when">Apr 2022</div><div class="what">
+    <strong>Dottorato in Scienze Economiche e Aziendali, indirizzo Quantitativo — Doctor Europaeus</strong>
+    <span class="where">Università degli Studi di Cagliari · Supervisore: Prof. Claudio Conversano</span>
+    <p>Tesi: <em>Eye Tracking and Sentiment Analysis to evaluate user behavior and opinion</em></p></div></div>
+  <div class="entry"><div class="when">Lug 2018</div><div class="what">
+    <strong>Laurea Magistrale in Economia Manageriale — 110/110 cum laude</strong>
+    <span class="where">Università degli Studi di Cagliari · Relatore: Prof. Luca Frigau</span>
+    <p>Tesi: <em>Valutazione della web usability attraverso l’eye tracking: caso studio del portale dell’Università degli Studi di Cagliari</em></p></div></div>
+  <div class="entry"><div class="when">Set 2016</div><div class="what">
+    <strong>Laurea Triennale in Economia e Gestione Aziendale — 110/110 cum laude</strong>
+    <span class="where">Università degli Studi di Cagliari · Relatore: Prof. Francesco Mola</span>
+    <p>Tesi: <em>Analisi dell’istruzione universitaria in Italia e in Sardegna in rapporto all’Europa</em></p></div></div>
+</section>
+
+<!-- ============ PUBBLICAZIONI ============ -->
+<section id="pubblicazioni">
+  <h2>Pubblicazioni</h2>
+  <p class="lead">Una selezione dei lavori principali. L’elenco completo è nelle sezioni apribili più sotto.</p>
+
+  <ol class="pubs featured">
+    <li><span class="pub-title">Mapping climate change awareness through spatial hierarchical clustering</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Maranzano P. (2026). <i>Socio-Economic Planning Sciences</i>, 102509.</span></li>
+    <li><span class="pub-title">Assessing the quality of forecasting quantitatively using model confidence set: from naive models to neural networks</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Kawasaki Y. (2026). <i>Quality &amp; Quantity</i>, 1–25.</span></li>
+    <li><span class="pub-title">Identification of genes shared between sedentary behaviour and inflammation: a bivariate genetic correlation analysis</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Pisanu C. (2025). <i>Computational Statistics</i>.</span><br>
+      <a class="doi" href="https://doi.org/10.1007/s00180-024-01551-9">DOI 10.1007/s00180-024-01551-9</a></li>
+    <li><span class="pub-title">Automatic topic title assignment with word embedding</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Romano M., Conversano C. (2024). <i>Journal of Classification</i>.</span><br>
+      <a class="doi" href="https://doi.org/10.1007/s00357-024-09476-0">DOI 10.1007/s00357-024-09476-0</a></li>
+    <li><span class="pub-title">Using sentiment analysis to evaluate the impact of the COVID-19 outbreak on Italy’s country reputation and stock market performance</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Mola F., Conversano C. (2023). <i>Statistical Methods &amp; Applications</i>, 32, 1001–1022.</span><br>
+      <a class="doi" href="https://doi.org/10.1007/s10260-023-00690-5">DOI 10.1007/s10260-023-00690-5</a></li>
+    <li><span class="pub-title">Markov chain to analyse web usability of a university website using eye tracking data</span>
+      <span class="pub-meta"><b>Zammarchi G.</b>, Frigau L., Mola F. (2021). <i>Statistical Analysis and Data Mining</i>, 14(4), 331–341.</span><br>
+      <a class="doi" href="https://doi.org/10.1002/sam.11512">DOI 10.1002/sam.11512</a></li>
+  </ol>
+
+  <h3>Altre pubblicazioni</h3>
+
+  <details>
+    <summary>Altri articoli su riviste peer-reviewed <span class="count">7</span></summary>
+    <div class="body"><ol class="pubs">
+      <li><span class="pub-title">A real-world pharmacovigilance study of adverse events associated with esketamine: disproportionality analysis and detection of potential drug-drug interaction signals</span>
+        <span class="pub-meta">Pisanu C., Imai S., Tsuchiya M., Inoue M., <b>Zammarchi G.</b>, … Hori S. (2026). <i>European Journal of Clinical Pharmacology</i>, 82(1), 13.</span></li>
+      <li><span class="pub-title">A scientometric analysis of the effect of COVID-19 on the spread of research outputs</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Carta A., Columbu S., Frigau L., Musio M. (2024). <i>Quality and Quantity</i>, 58, 2265–2287.</span><br>
+        <a class="doi" href="https://doi.org/10.1007/s11135-023-01742-4">DOI 10.1007/s11135-023-01742-4</a></li>
+      <li><span class="pub-title">Iterative threshold-based Naive Bayes Classifier: an efficient Tb-NB improvement</span>
+        <span class="pub-meta">Romano M., <b>Zammarchi G.</b>, Conversano C. (2023). <i>Statistical Methods &amp; Applications</i>.</span><br>
+        <a class="doi" href="https://doi.org/10.1007/s10260-023-00721-1">DOI 10.1007/s10260-023-00721-1</a></li>
+      <li><span class="pub-title">Investigating shared genetic bases between psychiatric disorders, cardiometabolic and sleep traits using k-means clustering and local genetic correlation analysis</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Conversano C., Pisanu C. (2022). <i>Algorithms</i>, 15(11), 409.</span><br>
+        <a class="doi" href="https://doi.org/10.3390/a15110409">DOI 10.3390/a15110409</a></li>
+      <li><span class="pub-title">An analysis-ready and quality controlled resource for pediatric brain white-matter research</span>
+        <span class="pub-meta">Richie-Halford A., Cieslak M., Ai L., Caffarra S., Covitz S., Franco A.R., … Rokem A. (2022). <i>Scientific Data</i>, 9(1), 1–27.</span><br>
+        <a class="doi" href="https://doi.org/10.1038/s41597-022-01695-7">DOI 10.1038/s41597-022-01695-7</a></li>
+      <li><span class="pub-title">Application of Eye Tracking Technology in Medicine: A Bibliometric Analysis</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Conversano C. (2021). <i>Vision</i>, 5(4), 56.</span><br>
+        <a class="doi" href="https://doi.org/10.3390/vision5040056">DOI 10.3390/vision5040056</a></li>
+      <li><span class="pub-title">Increasing engagement in pharmacology and pharmacogenetics education using games and online resources: The PharmacoloGenius mobile app</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Del Zompo M., Squassina A., Pisanu C. (2020). <i>Drug Development Research</i>, 81(8), 985–993.</span><br>
+        <a class="doi" href="https://doi.org/10.1002/ddr.21714">DOI 10.1002/ddr.21714</a></li>
+    </ol></div>
+  </details>
+
+  <details>
+    <summary>Short papers e capitoli <span class="count">19</span></summary>
+    <div class="body"><ol class="pubs">
+      <li><span class="pub-title">Compositional Data Analysis for Climate Change Perception</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Kawasaki Y. (2026). In <i>Scientific Meeting of the Italian Statistical Society</i> (pp. 585–590). Cham: Springer Nature Switzerland.</span></li>
+      <li><span class="pub-title">Model confidence set for air pollution time series models</span>
+        <span class="pub-meta"><b>Zammarchi G.</b> (2025). In <i>IES 2025 – Statistical Methods for Evaluation and Quality</i> (pp. 1199–1204).</span></li>
+      <li><span class="pub-title">Reconstructing climate change awareness survey data using socioeconomics and geographical information</span>
+        <span class="pub-meta"><b>Zammarchi G.</b> (2025). In <i>Book of Short Papers, 3rd Italian Conference on Economic Statistics (ICES 2025)</i> (pp. 265–268).</span></li>
+      <li><span class="pub-title">Updating the estimate of transport costs in Europe: a focus on insularity</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Mattana P. (2025). In <i>Book of Short Papers, 3rd Italian Conference on Economic Statistics (ICES 2025)</i> (pp. 269–272). Enzo Albano Edizioni.</span></li>
+      <li><span class="pub-title">The cost of isolation: how insularity affects European transport cost</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Mattana P. (2025). In <i>IES 2025 – Statistical Methods for Evaluation and Quality</i> (pp. 1327–1332).</span></li>
+      <li><span class="pub-title">An Hybrid Preference Learning Framework to Refine the Consensus Ranking</span>
+        <span class="pub-meta">Romano M., <b>Zammarchi G.</b> (2025). In <i>Scientific Meeting of the Classification and Data Analysis Group of the Italian Statistical Society</i> (pp. 282–293). Cham: Springer Nature Switzerland.</span></li>
+      <li><span class="pub-title">Cluster analysis of climate change awareness across countries</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Conversano C. (2024). In <i>2nd Italian Conference on Economic Statistics (ICES 2024) – Book of short papers</i>, pp. 175–178. ISBN 9788847629509.</span></li>
+      <li><span class="pub-title">Linear random forest to predict energy consumption</span>
+        <span class="pub-meta"><b>Zammarchi G.</b> (2023). In <i>CLADAG 2023 Book of abstracts and short papers</i>, pp. 665–668. ISBN 9788891935632.</span></li>
+      <li><span class="pub-title">Evolution of Media Coverage on Climate Change and Environmental Awareness: an Analysis of Tweets from UK and US Newspapers</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Romano M., Conversano C. (2023). In <i>IFCS 2022: Classification and Data Science in the Digital Age</i>, pp. 403–411. ISBN 9783031090349.</span><br>
+        <a class="doi" href="https://doi.org/10.1007/978-3-031-09034-9_43">DOI 10.1007/978-3-031-09034-9_43</a></li>
+      <li><span class="pub-title">Evolution of scientific literature on climate change: a bibliometric analysis</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Contu G., Romano M. (2022). In <i>SIS 2022 Book of Short Papers</i>, pp. 1273–1278. ISBN 9788891932310.</span></li>
+      <li><span class="pub-title">Iterative threshold-based Naive Bayes Classifier: an efficient Tb-NB improvement</span>
+        <span class="pub-meta">Romano M., <b>Zammarchi G.</b>, Contu G. (2022). In <i>SIS 2022 Book of Short Papers</i>, pp. 1656–1661. ISBN 9788891932310.</span></li>
+      <li><span class="pub-title">On investigating social and financial aspects of Cardano</span>
+        <span class="pub-meta">Vacca S., Ortu M., <b>Zammarchi G.</b>, Destefanis G. (2022). In <i>SIS 2022 Book of Short Papers</i>, pp. 1953–1958. ISBN 9788891932310.</span></li>
+      <li><span class="pub-title">Threshold-based Naïve Bayes Classifier: Customer Satisfaction evaluation</span>
+        <span class="pub-meta">Romano M., <b>Zammarchi G.</b>, Conversano C. (2022). In <i>10th International Conference IES 2022</i>, pp. 90–94. ISBN 9788894593358.</span></li>
+      <li><span class="pub-title">Using eye-tracking data to create a weighted dictionary for sentiment analysis: the Eye dictionary</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Antoch J. (2021). In <i>CLADAG 2021 Book of abstracts and short papers</i>, pp. 436–439. e-ISBN 9788855183406.</span></li>
+      <li><span class="pub-title">Using eye-tracking to evaluate the viewing behavior on tourist landscapes</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Contu G., Frigau L. (2021). In <i>ASA 2021 Statistics and information systems for policy evaluation</i>, pp. 141–146. ISBN 9788855183048.</span></li>
+      <li><span class="pub-title">A statistical model to identify the price determinations: the case of Airbnb</span>
+        <span class="pub-meta">Contu G., Frigau L., <b>Zammarchi G.</b>, Mola F. (2021). In <i>Book of Short Papers SIS 2021</i>, pp. 1100–1105. ISBN 9788891927361.</span></li>
+      <li><span class="pub-title">Assessment of the effectiveness of digital flyers: analysis of viewing behavior using eye tracking</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Conversano C., Mola F. (2020). In <i>Book of short papers, SIS Conference 2020</i>, pp. 1036–1041. ISBN 9788891910776.</span></li>
+      <li><span class="pub-title">Evaluation of the web usability of the University of Cagliari portal: an eye tracking study</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Mola F. (2019). In <i>CLADAG 2019 Book of short papers</i>, pp. 468–471. ISBN 9788883171086.</span></li>
+      <li><span class="pub-title">Valutazione della web usability attraverso l’eye tracking: il caso studio del portale dell’Università degli Studi di Cagliari</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Mola F., Contu G., Frigau L. (2019). In <i>Il Mondo che cambia</i>, FrancoAngeli (Milano), pp. 278–290. ISBN 9788891798701.</span></li>
+    </ol></div>
+  </details>
+
+  <details>
+    <summary>Book of abstracts <span class="count">7</span></summary>
+    <div class="body"><ol class="pubs">
+      <li><span class="pub-title">Evolution of Media Coverage on Climate Change and Environmental Awareness: an Analysis of Tweets from UK and US Newspapers</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Romano M., Conversano C. (2022). <i>IFCS book of abstracts</i>, p. 122. ISBN 9789899895591.</span></li>
+      <li><span class="pub-title">Student Satisfaction Assessments and Natural Language Processing: A Validation Study</span>
+        <span class="pub-meta">Ortu M., Romano M., <b>Zammarchi G.</b> (2022). <i>ISBIS 2022 Book of Abstracts</i>, p. 82. ISBN 9791221013894.</span></li>
+      <li><span class="pub-title">Textual Semi-Supervised Clustering: an Application on Booking.com Data</span>
+        <span class="pub-meta">Contu G., Romano M., <b>Zammarchi G.</b> (2022). <i>ISBIS 2022 Book of Abstracts</i>, p. 50. ISBN 9791221013894.</span></li>
+      <li><span class="pub-title">A Statistical Model to Estimate the Airbnb Price</span>
+        <span class="pub-meta">Contu G., Frigau L., <b>Zammarchi G.</b> (2022). <i>ISBIS 2022 Book of Abstracts</i>, p. 61. ISBN 9791221013894.</span></li>
+      <li><span class="pub-title">Application of machine learning models to discriminate tourist landscapes using eye-tracking data</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Contu G., Frigau L. (2021). <i>ENBIS 2021 Book of Abstracts</i>, pp. 12–13. ISBN 9791220093989.</span></li>
+      <li><span class="pub-title">Statistical analysis of Twitter data to assess the relationship between sentiment towards Italy and stock exchange trend</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Mola F., Conversano C. (2021). <i>Book of abstracts of the 3rd Conference on Statistics and Data Science</i>, p. 54. ISBN 9786558992653.</span></li>
+      <li><span class="pub-title">PharmacoloGenius: Development of a mobile application to engage in pharmacology</span>
+        <span class="pub-meta"><b>Zammarchi G.</b>, Pisanu C. (2020). <i>Selected abstracts from Pharmacology 2019</i>, p. 268.</span><br>
+        <a class="doi" href="https://doi.org/10.1111/bcp.14266">DOI 10.1111/bcp.14266</a></li>
+    </ol></div>
+  </details>
+</section>
+
+<!-- ============ CONVEGNI ============ -->
+<section id="convegni">
+  <h2>Relazioni a convegni</h2>
+  <ul class="clean">
+    <li>“Compositional Data Analysis for Climate Change Perception” <span class="sub">SIS 2026 – Scientific Meeting of the Italian Statistical Society, Sapienza Università di Roma, 24/06/2026</span></li>
+    <li>“The cost of isolation: how insularity affects European transport cost” <span class="sub">IES 2025, University of Padova, Bressanone, 26/06/2025</span></li>
+    <li>“Model confidence set for air pollution time series models” <span class="sub">IES 2025, University of Padova, Bressanone, 25/06/2025</span></li>
+    <li>“Spatial clustered regression to estimate climate change awareness” <span class="sub">ICES 2025 – 3rd Italian Conference on Economic Statistics, 14/02/2025</span></li>
+  </ul>
+  <details>
+    <summary>Tutte le relazioni precedenti <span class="count">13</span></summary>
+    <div class="body"><ul class="clean">
+      <li>“Updating the estimate of transport costs in Europe: a focus on insularity” <span class="sub">ICES 2025 – 3rd Italian Conference on Economic Statistics, 13/02/2025</span></li>
+      <li>“Combining random forest and ARIMA for time series forecast” <span class="sub">International Conference on Sustainability Analysis (ICSA) 2025, CISL Study Center, Firenze, 10/01/2025</span></li>
+      <li>“Spatial analysis of climate change awareness across countries” <span class="sub">ASA 2024, Sapienza Università di Roma, 19/09/2024</span></li>
+      <li>“Cluster analysis of climate change awareness across countries” <span class="sub">2nd Italian Conference on Economic Statistics, Università di Firenze, 08/02/2024</span></li>
+      <li>“Linear random forest to predict energy consumption” <span class="sub">CLADAG 2023 – 14th Scientific Meeting, Università di Salerno, Fisciano, 12/09/2023</span></li>
+      <li>“Evolution of Media Coverage on Climate Change and Environmental Awareness: an Analysis of Tweets from UK and US Newspapers” <span class="sub">IFCS 2022, Porto (Portogallo), 20/07/2022</span></li>
+      <li>“The effects of COVID-19 outbreak on Italy country reputation and stock exchange index” <span class="sub">DSSV 2022, National Cheng Kung University, Tainan (Taiwan), online, 29/06/2022</span></li>
+      <li>“Evolution of scientific literature on climate change: a bibliometric analysis” <span class="sub">SIS 2022 – 51st Scientific Meeting, Università della Campania “Luigi Vanvitelli”, Caserta, 23/06/2022</span></li>
+      <li>“Application of machine learning models to discriminate tourist landscapes using eye-tracking data” <span class="sub">ENBIS-21 (relazione invitata), online, 14/09/2021</span></li>
+      <li>“Using eye-tracking data to create a weighted dictionary for sentiment analysis: the Eye dictionary” <span class="sub">CLADAG 2021 – 13th Scientific Meeting, Firenze (online), 11/09/2021</span></li>
+      <li>“Using eye-tracking to evaluate the viewing behavior on tourist landscapes” <span class="sub">ASA 2021, Firenze (online pre-conference), 12/03/2021</span></li>
+      <li>“PharmacoloGenius: development of a mobile application to engage in pharmacology” <span class="sub">Pharmacology 2019 – British Pharmacological Society (relazione invitata), Edimburgo (UK), 17/12/2019</span></li>
+      <li>“Evaluation of the web usability of the University of Cagliari portal: an eye tracking study” <span class="sub">CLADAG 2019 – 12th Scientific Meeting, Università di Cassino e del Lazio Meridionale, 12/09/2019</span></li>
+    </ul></div>
+  </details>
+  <details>
+    <summary>Poster <span class="count">5</span></summary>
+    <div class="body"><ul class="clean">
+      <li>“Estimating GDP using socioeconomic covariates and transport efficiency: an hybrid framework for insular regions” <span class="sub">YES XIII (2025) – Dependence Modeling, Eindhoven University of Technology (Paesi Bassi), 30/06–02/07/2025</span></li>
+      <li>“Auto-labeling topics with word embedding” <span class="sub">CSDS 2022 – 4th Conference on Statistics and Data Science, Salvador (Brasile), online, 1–3/12/2022</span></li>
+      <li>“Impact of the COVID-19 outbreak on Italy’s country reputation: a sentiment analysis approach” <span class="sub">CSDS 2021 – 3rd Conference on Statistics and Data Science, Salvador (Brasile), online, 28–30/10/2021</span></li>
+      <li>“PharmacoloGenius: development of a mobile application to engage in pharmacology” <span class="sub">39° Congresso della Società Italiana di Farmacologia, Firenze, 19–23/11/2019</span></li>
+      <li>“Development of an Android application for study and research in clinical pharmacology” <span class="sub">Pharmacology 2015, Londra (UK), 15–17/12/2015</span></li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ============ PROGETTI ============ -->
+<section id="progetti">
+  <h2>Progetti di ricerca</h2>
+  <div class="entry"><div class="when">2024 – 2027</div><div class="what">
+    <strong>Tourism data</strong>
+    <span class="where">Fondazione di Sardegna (FdS) 2023 · Resp. scientifico: Prof.ssa Giulia Contu</span></div></div>
+  <div class="entry"><div class="when">2022 – 2025</div><div class="what">
+    <strong>GRINS – Growing Resilient, INclusive and Sustainable</strong>
+    <span class="where">Spoke 7, tematica 9 “Sostenibilità economica di sistemi e territori” · PNRR Partenariati Estesi, Next Generation EU · Resp. scientifico: Prof. Matteo Cervellati</span></div></div>
+  <div class="entry"><div class="when">2021 – 2024</div><div class="what">
+    <strong>TECHLOG – Technological Transfer for Logistics Innovation in Mediterranean area</strong>
+    <span class="where">ENI CBC Med · Resp. scientifico: Prof. Gianfranco Fancello</span></div></div>
+  <div class="entry"><div class="when">2021 – 2023</div><div class="what">
+    <strong>Statistical models for the study of the socio-economic situation in Sardinia induced by the Covid-19 pandemic</strong>
+    <span class="where">Fondazione di Sardegna (FdS) 2020 · Resp. scientifico: Prof.ssa Monica Musio</span></div></div>
+  <div class="entry"><div class="when">2016 – 2018</div><div class="what">
+    <strong>L’informazione nel settore radiotelevisivo e del web in Sardegna</strong>
+    <span class="where">Co.re.com Sardegna · Resp. scientifico: Prof. Francesco Mola</span></div></div>
+</section>
+
+<!-- ============ DIDATTICA ============ -->
+<section id="didattica">
+  <h2>Didattica</h2>
+  <h3 style="margin-top:0">Incarichi di docenza</h3>
+  <ul class="clean">
+    <li><strong>Statistica</strong> — L. Economia e Gestione Aziendale <span class="sub">Università di Cagliari · 2023/24 – 2025/26 (in 2025/26: 12 CFU, 72 ore) · anche in modalità blended (2023/24, 2024/25)</span></li>
+    <li><strong>Statistica</strong> — L. Scienze dei Servizi Giuridici <span class="sub">Università di Cagliari · 2025/26 · 6 CFU (48 ore)</span></li>
+    <li><strong>Elementi di Biostatistica</strong> — LM Bio-Ecologia Marina <span class="sub">Università di Cagliari · 2021/22 – 2023/24 · 3 CFU (24 ore)</span></li>
+    <li><strong>An introduction to Statistical Textual Analysis</strong> — Dottorato Nazionale in Sustainable Development and Climate Change <span class="sub">IUSS · 2023/24 · 8 ore</span></li>
+  </ul>
+  <details>
+    <summary>Didattica integrativa <span class="count">4</span></summary>
+    <div class="body"><ul class="clean">
+      <li>Tutorato <strong>Metodi di apprendimento statistici per il Data Science</strong> — LM Data Science, Business Analytics e Innovazione <span class="sub">2020/21 · 40 ore</span></li>
+      <li>Tutorato <strong>Statistica</strong> — L. Economia e Gestione Aziendale <span class="sub">2021/22 · 25 ore</span></li>
+      <li>Tutorato <strong>Statistica</strong> — L. Economia e Gestione Aziendale <span class="sub">2019/20 · 25 ore</span></li>
+      <li>Tutorato <strong>Statistica</strong> — L. Economia e Gestione Aziendale <span class="sub">2018/19 · 50 ore</span></li>
+    </ul></div>
+  </details>
+</section>
+
+<!-- ============ ALTRO ============ -->
+<section id="altro">
+  <h2>Premi e attività</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">Premi e riconoscimenti</h3>
+      <ul class="clean">
+        <li>Secondo posto, <strong>IASC Data Analysis Competition 2021</strong> <span class="sub">Analisi di dati sulla qualità della vita · 20/05/2021</span></li>
+        <li>Miglior laureato della Facoltà di Scienze Economiche, Giuridiche e Politiche <span class="sub">Università di Cagliari · a.a. 2017/2018</span></li>
+        <li>Miglior laureato della LM in Economia Manageriale <span class="sub">Università di Cagliari · a.a. 2017/2018</span></li>
+      </ul>
+      <h3>Comitati organizzatori</h3>
+      <ul class="clean">
+        <li>Local Organizing Committee, <strong>PREFSTAT2024</strong> <span class="sub">First Summer School in Advanced Statistical Learning for Preference, Ranking, and Ordinal Data · Calasetta, 2–6/09/2024</span></li>
+        <li>Organizing Committee, <strong>SIS 2021</strong> <span class="sub">50th Scientific Meeting della Società Italiana di Statistica</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Affiliazioni</h3>
+      <ul class="clean">
+        <li>SIS – Società Italiana di Statistica</li>
+        <li>CLADAG – Classification and Data Analysis Group</li>
+        <li>ISI – International Statistical Institute</li>
+        <li>ASA – Associazione per la Statistica Applicata</li>
+      </ul>
+      <h3>Revisore per</h3>
+      <ul class="clean">
+        <li>Quality and Quantity · Social Indicators Research · Sustainability · Healthcare · Advances in Economics and Business · International Journal of Environmental Research and Public Health · Journal of Asian Architecture and Building Engineering</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Competenze tecniche</h3>
+  <ul class="tags">
+    <li>R (avanzato)</li><li>Eye tracking · Tobii Studio</li><li>Python</li><li>MATLAB</li><li>SPSS</li><li>Stata</li>
+    <li>GraphPad</li><li>Java</li><li>C</li><li>WordPress · Joomla</li><li>Inglese B2 (QCER)</li>
+  </ul>
+
+  <details style="margin-top:1.5rem">
+    <summary>Principali corsi di specializzazione <span class="count">13</span></summary>
+    <div class="body"><ul class="clean">
+      <li>III International School on Classification and Data Analysis: Robust statistics <span class="sub">CLADAG e Università di Milano-Bicocca, Lago di Como, 02–06/05/2022</span></li>
+      <li>Machine Learning in Computational Biology (MLCB 2021) <span class="sub">22–23/11/2021</span></li>
+      <li>Machine Learning for Data Science <span class="sub">ISI e IASC, 27–30/09/2021</span></li>
+      <li>TDM Urban Computing School 2021 <span class="sub">Università di Cagliari, 21–25/06/2021</span></li>
+      <li>Machine Learning virtual Summer School (MLvSS) <span class="sub">Duke University, 14–17/06/2021</span></li>
+      <li>3rd LARS-IASC School on Computational Statistics and Data Science <span class="sub">17–18/04/2021</span></li>
+      <li>Introduction to Finite Mixture Modelling and Latent Class Analysis <span class="sub">Dottorato in Matematica e Informatica, Università di Cagliari, 18/02–02/03/2021</span></li>
+      <li>IASC/LARS Webinar: Statistical Inference in Markov Processes <span class="sub">23–26/11/2020</span></li>
+      <li>Statistical Learning <span class="sub">Dottorato in Economics and Statistics, Università di Milano-Bicocca, 05–30/10/2020</span></li>
+      <li>Sequential Monte Carlo methods <span class="sub">Uppsala University (Svezia), 26–30/08/2019</span></li>
+      <li>Scuola di Calcolo Scientifico con MATLAB 2018: Corso Avanzato <span class="sub">U4Learn (spin-off Università di Palermo), 30/07–03/08/2018</span></li>
+      <li>Programmazione Orientata agli Oggetti e Scripting in Python <span class="sub">Università di Cagliari, DIEE, 03–19/07/2018</span></li>
+      <li>Machine Learning <span class="sub">Statistical Horizons – Temple University, Philadelphia (USA), 20–21/04/2018</span></li>
+    </ul></div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  © 2026 Gianpaolo Zammarchi · Dipartimento di Scienze Economiche e Aziendali, Università degli Studi di Cagliari
+</footer>
+
+</body>
+</html>
